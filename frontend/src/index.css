@@ -1,35 +1,25 @@
-/* 
-  =========================================
-  ZenDocs - Basic Learning CSS Style Sheet
-  =========================================
-  This CSS file uses standard CSS variables, simple flexbox/grid layouts,
-  and clean, professional color palettes. 
-  It is structured to be easy to learn and modify!
-*/
 
-/* 1. Global Variables & Color Palette */
+
 :root {
-  --bg-color: #f1f5f9;         /* Light greyish slate background */
-  --text-color: #0f172a;       /* Dark slate text */
-  --card-bg: #ffffff;          /* Pure white for card backgrounds */
-  --primary: #3b82f6;          /* Standard Blue for primary buttons/accents */
-  --primary-hover: #2563eb;    /* Darker blue for active states */
-  --danger: #ef4444;           /* Red for delete actions */
-  --danger-hover: #dc2626;     /* Darker red for delete hover */
-  --border-color: #cbd5e1;     /* Grey border line */
-  
-  /* Category Badge Colors */
-  --badge-work: #dbeafe;       /* Soft blue */
+  --bg-color: #f1f5f9;         
+  --text-color: #0f172a;       
+  --card-bg: #ffffff;          
+  --primary: #3b82f6;          
+  --primary-hover: #2563eb;    
+  --danger: #ef4444;           
+  --danger-hover: #dc2626;     
+  --border-color: #cbd5e1;     
+
+  --badge-work: #dbeafe;       
   --badge-work-text: #1e40af;
-  --badge-personal: #fef3c7;   /* Soft amber */
+  --badge-personal: #fef3c7;   
   --badge-personal-text: #92400e;
-  --badge-ideas: #dcfce7;      /* Soft green */
+  --badge-ideas: #dcfce7;      
   --badge-ideas-text: #166534;
-  --badge-drafts: #f3e8ff;     /* Soft purple */
+  --badge-drafts: #f3e8ff;     
   --badge-drafts-text: #6b21a8;
 }
 
-/* 2. Global Resets & Typography */
 * {
   box-sizing: border-box;
   margin: 0;
@@ -44,7 +34,6 @@ body {
   padding: 20px;
 }
 
-/* 3. Layout Containers */
 .app-container {
   max-width: 1100px;
   margin: 0 auto;
@@ -68,21 +57,18 @@ body {
   font-size: 1.1rem;
 }
 
-/* Main content splits into Two Columns on Desktop */
 .main-content {
   display: grid;
   grid-template-columns: 1fr;
   gap: 30px;
 }
 
-/* Desktop layout: Form on the left/top, documents on the right/bottom */
 @media (min-width: 768px) {
   .main-content {
     grid-template-columns: 350px 1fr;
   }
 }
 
-/* 4. Card & Container Components */
 .card {
   background-color: var(--card-bg);
   border: 1px solid var(--border-color);
@@ -99,7 +85,6 @@ body {
   padding-bottom: 8px;
 }
 
-/* 5. Document Form Styles */
 .form-group {
   margin-bottom: 15px;
 }
@@ -131,14 +116,12 @@ textarea.form-control {
   min-height: 120px;
 }
 
-/* 6. Tags Input Field Helper */
 .tags-helper {
   font-size: 0.85rem;
   color: #64748b;
   margin-top: 4px;
 }
 
-/* 7. Button Styles */
 .btn {
   display: inline-block;
   padding: 10px 18px;
@@ -191,7 +174,6 @@ textarea.form-control {
   margin-top: 10px;
 }
 
-/* 8. Toast Feedback Alert Banner */
 .alert-banner {
   padding: 12px 20px;
   border-radius: 6px;
@@ -214,7 +196,6 @@ textarea.form-control {
   border: 1px solid #f87171;
 }
 
-/* 9. Filtering and Controls Panel */
 .controls-panel {
   display: flex;
   flex-direction: column;
@@ -247,7 +228,6 @@ textarea.form-control {
   background-color: white;
 }
 
-/* 10. Document List & Grid Display */
 .documents-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -265,10 +245,9 @@ textarea.form-control {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  border-left: 5px solid var(--primary); /* Left accent bar */
+  border-left: 5px solid var(--primary); 
 }
 
-/* Document categories border colors */
 .doc-card.category-work { border-left-color: #3b82f6; }
 .doc-card.category-personal { border-left-color: #f59e0b; }
 .doc-card.category-ideas { border-left-color: #10b981; }
@@ -288,7 +267,6 @@ textarea.form-control {
   word-break: break-word;
 }
 
-/* Badges */
 .badge {
   display: inline-block;
   padding: 4px 10px;
@@ -350,10 +328,173 @@ textarea.form-control {
   gap: 8px;
 }
 
-/* Empty State Styling */
 .empty-state {
   text-align: center;
   padding: 40px 20px;
   color: #64748b;
   font-size: 1.1rem;
 }
+
+.tab-navigation {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.tab-btn {
+  background-color: #e2e8f0;
+  border: 1px solid var(--border-color);
+  color: #475569;
+  padding: 10px 20px;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tab-btn:hover {
+  background-color: #cbd5e1;
+  color: var(--text-color);
+  transform: translateY(-2px);
+}
+
+.tab-btn.active {
+  background-color: var(--primary);
+  border-color: var(--primary);
+  color: white;
+  box-shadow: 0 4px 10px rgba(59, 130, 246, 0.3);
+}
+
+.image-file-input {
+  cursor: pointer;
+  padding: 8px;
+}
+
+.image-preview-container {
+  margin: 15px 0;
+  padding: 12px;
+  background-color: #f8fafc;
+  border: 2px dashed var(--border-color);
+  border-radius: 8px;
+  text-align: center;
+  transition: border-color 0.2s ease;
+}
+
+.preview-label {
+  font-weight: 600;
+  color: #475569;
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+}
+
+.selected-preview-img {
+  max-width: 100%;
+  max-height: 200px;
+  object-fit: contain;
+  border-radius: 6px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  margin-bottom: 10px;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.remove-preview-btn {
+  width: auto;
+  padding: 5px 12px;
+  display: inline-block;
+}
+
+.images-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+@media (min-width: 600px) {
+  .images-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.image-card {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.image-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+.image-wrapper {
+  width: 100%;
+  height: 180px;
+  overflow: hidden;
+  background-color: #f1f5f9;
+  border-bottom: 1px solid var(--border-color);
+  position: relative;
+}
+
+.gallery-thumbnail {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.image-card:hover .gallery-thumbnail {
+  transform: scale(1.05);
+}
+
+.image-card-details {
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex-grow: 1;
+}
+
+.image-card-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #1e293b;
+  word-break: break-word;
+}
+
+.image-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: #64748b;
+  background-color: #f8fafc;
+  padding: 6px 10px;
+  border-radius: 4px;
+}
+
+.image-card-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: auto;
+  border-top: 1px solid #f1f5f9;
+  padding-top: 12px;
+}
+
+.image-card-actions .btn {
+  flex: 1;
+}
+
+.open-image-btn {
+  border: 1px solid var(--border-color);
+}
+

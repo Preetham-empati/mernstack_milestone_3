@@ -4,31 +4,33 @@ import cors from 'cors';
 import dotenv from 'dotenv';
 import connectDB from './config/db.js';
 import documentRoutes from './routes/documentRoutes.js';
+import imageRoutes from './routes/imageRoutes.js';
+import fs from 'fs';
+import path from 'path';
 
-// Resolve Node.js DNS resolution issues on Windows for Atlas SRV connection strings
 dns.setDefaultResultOrder('ipv4first');
-
-// Load environment variables from .env file
 dotenv.config();
-
-// Establish connection to MongoDB
 connectDB();
+
+const uploadsDir = path.join(process.cwd(), 'uploads');
+if (!fs.existsSync(uploadsDir)) {
+  fs.mkdirSync(uploadsDir, { recursive: true });
+  console.log(`Created local upload directory: ${uploadsDir}`);
+}
 
 const app = express();
 
-// Middleware
-app.use(cors()); // Enable Cross-Origin Resource Sharing
-app.use(express.json()); // Allow parsing of JSON request bodies
+app.use(cors());
+app.use(express.json());
+app.use('/uploads', express.static(uploadsDir));
 
-// Mount API routes
 app.use('/api/documents', documentRoutes);
+app.use('/api/images', imageRoutes);
 
-// Base route for API check
 app.get('/', (req, res) => {
   res.send('ZenDocs MERN REST API is running successfully.');
 });
 
-// Port configuration
 const PORT = process.env.PORT || 5000;
 
 app.listen(PORT, () => {
